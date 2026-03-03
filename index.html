@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brief · Centro Mundial de Oración</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --ink:#12100E;
+  --parch:#F9F6F1;
+  --gold:#B07D2A;
+  --gold-l:#E2C476;
+  --gold-pale:#FBF4E2;
+  --stone:#8A8278;
+  --border:#E0D9CF;
+  --white:#FFFFFF;
+  --rose:#8B2020;
+  --blue:#1A3A6A;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--parch);color:var(--ink);min-height:100vh;overflow-x:hidden;}
+
+.hdr{background:var(--blue);position:relative;overflow:hidden;}
+.hdr-deco{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(176,125,42,.16) 0%,transparent 65%);}
+.hdr-inner{max-width:680px;margin:0 auto;padding:52px 28px 44px;text-align:center;position:relative;z-index:2;}
+.hdr-eye{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--gold-l);font-weight:500;margin-bottom:16px;}
+.hdr h1{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,5.5vw,50px);color:#fff;line-height:1.1;font-weight:700;margin-bottom:14px;}
+.hdr h1 em{color:var(--gold-l);font-style:italic;}
+.hdr-sub{color:rgba(255,255,255,.5);font-size:14.5px;line-height:1.75;max-width:420px;margin:0 auto;font-weight:300;}
+.hdr-line{width:44px;height:2px;background:var(--gold-l);margin:22px auto 0;opacity:.7;}
+
+.logo-badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 20px;display:flex;align-items:center;gap:14px;max-width:400px;margin:22px auto 0;text-align:left;}
+.logo-badge-icon{font-size:28px;flex-shrink:0;}
+.logo-badge-txt{font-size:12.5px;color:rgba(255,255,255,.6);line-height:1.55;}
+.logo-badge-txt strong{display:block;color:rgba(255,255,255,.85);font-size:13px;margin-bottom:2px;}
+
+.prog{background:var(--blue);border-top:1px solid rgba(255,255,255,.07);padding:0 28px 24px;}
+.prog-inner{max-width:460px;margin:0 auto;display:flex;align-items:center;}
+.pip{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:rgba(255,255,255,.3);flex-shrink:0;transition:all .3s;}
+.pip.done{background:var(--gold);border-color:var(--gold);color:var(--ink);}
+.pip.active{background:#fff;border-color:#fff;color:var(--ink);}
+.pline{flex:1;height:2px;background:rgba(255,255,255,.1);transition:background .3s;}
+.pline.done{background:var(--gold);}
+
+.main{max-width:680px;margin:0 auto;padding:36px 18px 90px;}
+
+.sec{display:none;animation:rise .38s cubic-bezier(.22,1,.36,1);}
+.sec.active{display:block;}
+@keyframes rise{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+.card{background:var(--white);border-radius:18px;padding:38px 34px;margin-bottom:18px;box-shadow:0 2px 22px rgba(18,16,14,.07);}
+.sec-tag{font-size:10.5px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:700;line-height:1.2;margin-bottom:7px;}
+.sec-desc{font-size:13.5px;color:var(--stone);line-height:1.7;margin-bottom:30px;}
+
+.q{margin-bottom:30px;}
+.q:last-of-type{margin-bottom:0;}
+.ql{display:block;font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:4px;}
+.qh{font-size:12.5px;color:var(--stone);line-height:1.6;margin-bottom:12px;}
+.req{color:var(--rose);margin-left:2px;}
+
+input[type=text],textarea{width:100%;padding:12px 15px;border:1.5px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14.5px;color:var(--ink);background:var(--parch);outline:none;transition:border-color .2s,box-shadow .2s;resize:vertical;}
+input[type=text]:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,125,42,.11);background:#fff;}
+textarea{min-height:88px;}
+
+.vg{display:grid;gap:11px;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));}
+.vg.c2{grid-template-columns:repeat(2,1fr);}
+.vg.c3{grid-template-columns:repeat(3,1fr);}
+
+.vo{border:2px solid var(--border);border-radius:13px;cursor:pointer;transition:all .2s;overflow:hidden;background:var(--parch);position:relative;user-select:none;}
+.vo:hover{border-color:var(--gold-l);transform:translateY(-2px);box-shadow:0 5px 18px rgba(176,125,42,.12);}
+.vo.on{border-color:var(--gold);background:var(--gold-pale);box-shadow:0 0 0 3px rgba(176,125,42,.17);}
+.vck{position:absolute;top:8px;right:8px;width:19px;height:19px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;opacity:0;transition:opacity .2s;font-weight:700;}
+.vo.on .vck{opacity:1;}
+.vth{width:100%;height:86px;display:flex;align-items:center;justify-content:center;font-size:34px;overflow:hidden;position:relative;}
+.vth svg{width:50px;height:50px;}
+.vb{padding:11px 12px 13px;}
+.vn{font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:2px;}
+.vi{font-size:11.5px;color:var(--stone);line-height:1.4;}
+
+.pal{display:flex;height:44px;border-radius:9px;overflow:hidden;margin-bottom:9px;}
+.pal span{flex:1;}
+
+.rl{display:flex;flex-direction:column;gap:9px;}
+.ri{display:flex;align-items:flex-start;gap:13px;padding:14px 15px;border:2px solid var(--border);border-radius:11px;cursor:pointer;transition:all .2s;background:var(--parch);}
+.ri:hover{border-color:var(--gold-l);}
+.ri.on{border-color:var(--gold);background:var(--gold-pale);}
+.rb{width:19px;height:19px;border:2px solid #C0B8A8;border-radius:50%;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.ri.on .rb{border-color:var(--gold);background:var(--gold);}
+.rb::after{content:'';width:6px;height:6px;background:#fff;border-radius:50%;opacity:0;transition:opacity .2s;}
+.ri.on .rb::after{opacity:1;}
+.rt strong{font-size:13.5px;font-weight:600;display:block;color:var(--ink);margin-bottom:2px;}
+.rt span{font-size:12px;color:var(--stone);line-height:1.5;}
+
+.info{background:#EDF3FF;border-left:3px solid #6B8DD6;border-radius:0 9px 9px 0;padding:13px 15px;margin-bottom:20px;font-size:13px;color:#1C2A5A;line-height:1.65;}
+.info strong{display:block;font-weight:700;margin-bottom:3px;}
+
+.notice{background:#FFF8EC;border:1.5px dashed var(--gold-l);border-radius:10px;padding:12px 16px;margin-top:14px;font-size:12.5px;color:#7A5A1A;line-height:1.6;}
+.notice strong{font-weight:700;}
+
+.typ-prev{width:100%;height:78px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px;overflow:hidden;flex-direction:column;gap:3px;}
+
+/* VERSION CARDS */
+.ver-grid{display:grid;gap:11px;grid-template-columns:repeat(2,1fr);}
+.ver-card{border:2px solid var(--border);border-radius:13px;cursor:pointer;transition:all .2s;background:var(--parch);position:relative;user-select:none;padding:16px 14px 14px;}
+.ver-card:hover{border-color:var(--gold-l);transform:translateY(-2px);box-shadow:0 5px 18px rgba(176,125,42,.12);}
+.ver-card.on{border-color:var(--gold);background:var(--gold-pale);box-shadow:0 0 0 3px rgba(176,125,42,.17);}
+.ver-card .vck{position:absolute;top:8px;right:8px;width:19px;height:19px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;opacity:0;transition:opacity .2s;font-weight:700;}
+.ver-card.on .vck{opacity:1;}
+.ver-preview{height:64px;display:flex;align-items:center;justify-content:center;border-radius:8px;margin-bottom:10px;overflow:hidden;}
+.ver-name{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px;}
+.ver-desc{font-size:11.5px;color:var(--stone);line-height:1.45;}
+
+.btn-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:6px;}
+.btn{padding:13px 26px;border-radius:11px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .2s;letter-spacing:.2px;}
+.btn-main{background:var(--gold);color:var(--ink);box-shadow:0 4px 14px rgba(176,125,42,.32);flex:1;max-width:210px;}
+.btn-main:hover{background:#9A6E22;transform:translateY(-1px);}
+.btn-back{background:transparent;color:var(--stone);border:1.5px solid var(--border);}
+.btn-back:hover{border-color:var(--stone);color:var(--ink);}
+.btn-send{background:var(--blue);color:#fff;flex:1;max-width:240px;box-shadow:0 4px 14px rgba(26,58,106,.28);}
+.btn-send:hover{background:#0F2550;transform:translateY(-1px);}
+
+.ty{display:none;background:var(--white);border-radius:18px;padding:56px 34px;text-align:center;box-shadow:0 2px 22px rgba(18,16,14,.07);animation:rise .5s cubic-bezier(.22,1,.36,1);}
+.ty.active{display:block;}
+.ty-ico{font-size:58px;margin-bottom:18px;}
+.ty-ttl{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;margin-bottom:11px;}
+.ty-sub{font-size:14.5px;color:var(--stone);line-height:1.75;max-width:380px;margin:0 auto 28px;}
+.sum{background:var(--parch);border-radius:12px;padding:22px;text-align:left;margin-bottom:22px;max-height:370px;overflow-y:auto;}
+.sr{padding-bottom:11px;margin-bottom:11px;border-bottom:1px solid var(--border);}
+.sr:last-child{border:none;margin:0;padding:0;}
+.sk{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.sv{font-size:13.5px;color:var(--ink);line-height:1.55;}
+.copy-btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:13px 24px;border-radius:11px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:14px;cursor:pointer;border:none;transition:all .2s;}
+.copy-btn:hover{background:#0F2550;}
+
+@media(max-width:540px){
+  .card{padding:24px 18px;}
+  .vg.c3{grid-template-columns:repeat(2,1fr);}
+  .ver-grid{grid-template-columns:1fr;}
+  .btn-row{flex-direction:column-reverse;}
+  .btn-main,.btn-send{max-width:100%;width:100%;}
+  .btn-back{width:100%;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-deco"></div>
+  <div class="hdr-inner">
+    <div class="hdr-eye">✦ &nbsp; Brief de Rediseño · Nuestra Iglesia &nbsp; ✦</div>
+    <h1>Centro Mundial<br>de <em>Oración</em></h1>
+    <p class="hdr-sub">Este cuestionario nos ayuda a crear un logo que realmente nos represente. No hay respuestas incorrectas — sólo cuéntenos lo que siente.</p>
+    <div class="hdr-line"></div>
+    <div class="logo-badge">
+      <div class="logo-badge-icon">🔄</div>
+      <div class="logo-badge-txt">
+        <strong>Rediseño del logo actual</strong>
+        El logo oval azul con borde dorado, el globo terráqueo y la llama. Cuéntenos qué quiere conservar y qué cambiar.
+      </div>
+    </div>
+  </div>
+  <div class="prog"><div class="prog-inner" id="trackEl"></div></div>
+</div>
+
+<div class="main">
+
+<!-- ════════ SECCIÓN 1: CARÁCTER ════════ -->
+<div class="sec active" data-s="1">
+  <div class="card">
+    <div class="sec-tag">Paso 1 de 5</div>
+    <div class="sec-title">El carácter de nuestra iglesia</div>
+    <div class="sec-desc">Piense en nuestra iglesia como si fuera una persona. ¿Cómo la describiría? Esto define el tono del nuevo diseño.</div>
+
+    <div class="q">
+      <label class="ql">¿Con cuáles palabras describe mejor a nuestra iglesia hoy? <span class="req">*</span></label>
+      <div class="qh">Elija hasta 3 opciones.</div>
+      <div class="vg">
+        <div class="vo" onclick="tog(this,'caracter','Tradicional y solemne')">
+          <div class="vth" style="background:#F5EFE6;">🕍</div>
+          <div class="vb"><div class="vn">Tradicional</div><div class="vi">Solemne, raíces firmes en la fe</div></div>
+          <div class="vck">✓</div>
+        </div>
+        <div class="vo" onclick="tog(this,'caracter','Moderna y contemporánea')">
+          <div class="vth" style="background:#EEF2FF;">✨</div>
+          <div class="vb"><div class="vn">Moderna</div><div class="vi">Fresca, actual, para el mundo de hoy</div></div>
+          <div class="vck">✓</div>
+        </div>
+        <div class="vo" onclick="tog(this,'caracter','Cálida y acogedora')">
+          <div class="vth" style="background:#FFF5EC;">🤗</div>
+          <div class="vb"><div class="vn">Cálida</div><div class="vi">Como un hogar, cercana a todos</div></div>
+          <div class="vck">✓</div>
+        </div>
+        <div class="vo" onclick="tog(this,'caracter','Audaz y apasionada')">
+          <div class="vth" style="background:#FFF0F0;">🔥</div>
+          <div class="vb"><div class="vn">Audaz</div><div class="vi">Con fuego y convicción</div></div>
+          <div class="vck">✓</div>
+        </div>
+        <div class="vo" onclick="tog(this,'caracter','Elegante y formal')">
+          <div class="vth" style="background:#F5F5F5;">🏛️</div>
+          <div class="vb"><div class="vn">Elegante</div><div class="vi">Seria, refinada y digna</div></div>
+          <div class="vck">✓</div>
+        </div>
+        <div class="vo" onclick="tog(this,'caracter','Comunitaria e inclusiva')">
+          <div class="vth" style="background:#F0FFF6;">🌿</div>
+          <div class="vb"><div class="vn">Comunitaria</div><div class="vi">Abierta e incluyente para todos</div></div>
+          <div class="vck">✓</div>
+        </div>
+      </div>
+      <input type="hidden" id="caracter" data-vals="">
+    </div>
+
+    <div class="q">
+      <label class="ql">¿Hacia dónde queremos ir con el estilo del logo? <span class="req">*</span></label>
+      <div class="qh">El logo actual es muy clásico y detallado. ¿Lo conservamos así o lo renovamos?</div>
+      <div class="rl">
+        <div class="ri" onclick="rad(this,'estilo','Seguir siendo clásico y formal — actualizar sin cambiar demasiado')">
+          <div class="rb"></div>
+          <div class="rt"><strong>Seguir siendo clásico y formal</strong><span>Actualizar los detalles sin perder la solemnidad que nos caracteriza.</span></div>
+        </div>
+        <div class="ri" onclick="rad(this,'estilo','Mezcla: respetuosa de la tradición pero con un aire más actual')">
+          <div class="rb"></div>
+          <div class="rt"><strong>Mezcla de las dos</strong><span>Respetar la tradición pero vernos más actuales. Ni muy antiguo ni muy moderno.</span></div>
+        </div>
+        <div class="ri" onclick="rad(this,'estilo','Mucho más moderno y limpio — un cambio real')">
+          <div class="rb"></div>
+          <div class="rt"><strong>Mucho más moderno y limpio</strong><span>Un cambio real. Simple, sin adornos, como los ministerios y marcas de hoy.</span></div>
+        </div>
+      </div>
+      <input type="hidden" id="estilo">
+    </div>
+
+    <div class="q">
+      <label class="ql">¿Qué quiere que la gente sienta cuando vea nuestro nuevo logo?</label>
+      <div class="qh">Con sus propias palabras — no necesita usar términos de diseño.</div>
+      <textarea id="sentimiento" placeholder="Ej: Que somos una iglesia que ora por el mundo entero. Que hay fuego y pasión. Que somos serios pero accesibles para todos..."></textarea>
+    </div>
+  </div>
+  <div class="btn-row"><span></span><button class="btn btn-main" onclick="ir(2)">Siguiente →</button></div>
+</div>
+
+<!-- ════════ SECCIÓN 2: COLORES ════════ -->
+<div class="sec" data-s="2">
+  <div class="card">
+    <div class="sec-tag">Paso 2 de 5</div>
+    <div class="sec-title">Dirección de color</div>
+    <div class="sec-desc">Nuestro logo actual usa azul claro y dorado. ¿Queremos conservar eso, o explorar algo diferente?</div>
+
+    <div class="info">
+      <strong>📌 Importante antes de responder:</strong>
+      Estas paletas son sólo una referencia de dirección — no son la paleta final. El diseñador puede explorar muchas variaciones de cada una. Elija la que más le llame la atención como punto de partida.
+    </div>
+
+    <div class="q">
+      <label class="ql">¿Cuál combinación se siente más como nuestra iglesia hoy? <span class="req">*</span></label>
+      <div class="qh">Puede elegir más de una. No se preocupe si ninguna es perfecta</div>
+      <div class="vg c2">
+
+        <div class="vo" onclick="tog(this,'colores','Azules profundos + Blanco')">
+          <div class="pal"><span style="background:#0A1A4A;"></span><span style="background:#1A4A9A;"></span><span style="background:#FFFFFF;"></span></div>
+          <div class="vb"><div class="vn">Azules profundos + Blanco</div><div class="vi">Profundo, claro, imponente</div></div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="tog(this,'colores','Negro + Rojo + Blanco')">
+          <div class="pal"><span style="background:#0A0A0A;"></span><span style="background:#C01818;"></span><span style="background:#F5F5F5;"></span></div>
+          <div class="vb"><div class="vn">Negro + Rojo + Blanco</div><div class="vi">Fuerte, audaz, muy visible</div></div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="tog(this,'colores','Verde bosque + Crema + Café')">
+          <div class="pal"><span style="background:#1A4A28;"></span><span style="background:#F0E8D4;"></span><span style="background:#6A3E20;"></span></div>
+          <div class="vb"><div class="vn">Verde + Crema + Café</div><div class="vi">Cálido, orgánico, cercano</div></div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="tog(this,'colores','Morado oscuro + Blanco + Gris')">
+          <div class="pal"><span style="background:#3A0A6A;"></span><span style="background:#FFFFFF;"></span><span style="background:#A8A0B8;"></span></div>
+          <div class="vb"><div class="vn">Morado + Blanco + Gris</div><div class="vi">Profundo, espiritual, elegante</div></div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="tog(this,'colores','Naranja + Azul marino + Blanco')">
+          <div class="pal"><span style="background:#D05010;"></span><span style="background:#0A2050;"></span><span style="background:#FFFFFF;"></span></div>
+          <div class="vb"><div class="vn">Naranja + Azul marino + Blanco</div><div class="vi">Energético, contrastante, dinámico</div></div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="tog(this,'colores','Gris oscuro + Turquesa + Blanco')">
+          <div class="pal"><span style="background:#2A2A2A;"></span><span style="background:#00A8A8;"></span><span style="background:#F8F8F8;"></span></div>
+          <div class="vb"><div class="vn">Gris + Turquesa + Blanco</div><div class="vi">Moderno, fresco, contemporáneo</div></div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="tog(this,'colores','Azul cielo + Anaranjado + Blanco')">
+          <div class="pal"><span style="background:#2090D0;"></span><span style="background:#E88020;"></span><span style="background:#FFFFFF;"></span></div>
+          <div class="vb"><div class="vn">Azul cielo + Anaranjado + Blanco</div><div class="vi">Luminoso, optimista, accesible</div></div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="tog(this,'colores','Vino + Beige + Negro')">
+          <div class="pal"><span style="background:#6A0A1A;"></span><span style="background:#E8D8C0;"></span><span style="background:#1A1A1A;"></span></div>
+          <div class="vb"><div class="vn">Vino + Beige + Negro</div><div class="vi">Sobrio, cálido, tradicional</div></div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="tog(this,'colores','Blanco + Negro + Un solo color de acento')">
+          <div class="pal"><span style="background:#FFFFFF;border:1px solid #ddd;"></span><span style="background:#111111;"></span><span style="background:#2070C0;"></span></div>
+          <div class="vb"><div class="vn">Blanco + Negro + Acento</div><div class="vi">Limpio, versátil, muy moderno</div></div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="tog(this,'colores','Azul + Dorado (similar al actual pero renovado)')">
+          <div class="pal"><span style="background:#102060;"></span><span style="background:#C8A030;"></span><span style="background:#F5F0E0;"></span></div>
+          <div class="vb"><div class="vn">Azul + Dorado (como el actual)</div><div class="vi">Conservar la esencia pero con más fuerza</div></div>
+          <div class="vck">✓</div>
+        </div>
+
+      </div>
+      <input type="hidden" id="colores" data-vals="">
+
+      <div class="notice">
+        <strong>📝 ¿Ninguna le convence o tiene otra idea?</strong><br>
+        Escríbala abajo — puede ser tan simple como "quiero algo oscuro" o "me gustan los colores fuertes".
+      </div>
+    </div>
+
+    <div class="q">
+      <label class="ql">¿Tiene alguna idea de color que no está en las opciones de arriba?</label>
+      <input type="text" id="colores_idea" placeholder="Ej: Me gustaría algo más oscuro y sobrio / Quiero conservar el azul pero explorar otros colores...">
+    </div>
+
+    <div class="q">
+      <label class="ql">¿Hay algún color que definitivamente NO quieren?</label>
+      <input type="text" id="colores_no" placeholder="Ej: Nada de rosa / Evitar colores muy claros que no se vean en pantalla...">
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-back" onclick="ir(1)">← Regresar</button>
+    <button class="btn btn-main" onclick="ir(3)">Siguiente →</button>
+  </div>
+</div>
+
+<!-- ════════ SECCIÓN 3: SÍMBOLO ════════ -->
+<div class="sec" data-s="3">
+  <div class="card">
+    <div class="sec-tag">Paso 3 de 5</div>
+    <div class="sec-title">El símbolo de nuestra iglesia</div>
+    <div class="sec-desc">Nuestro logo actual tiene el globo terráqueo y la llama de fuego. ¿Qué queremos mantener, y qué queremos explorar?</div>
+
+    <div class="q">
+      <label class="ql">¿Qué símbolos le gustaría explorar en el nuevo logo? <span class="req">*</span></label>
+      <div class="qh">Puede elegir varios. El diseñador los tomará como punto de partida.</div>
+      <div class="vg">
+
+        <div class="vo" onclick="tog(this,'simbolos','Globo terráqueo / El mundo')">
+          <div class="vth" style="background:#E8F0FA;">
+            <svg viewBox="0 0 50 50" fill="none"><circle cx="25" cy="25" r="18" fill="#2A6AB8"/><ellipse cx="25" cy="25" rx="8" ry="18" stroke="#5A8FD8" stroke-width="1.2" fill="none"/><line x1="7" y1="25" x2="43" y2="25" stroke="#5A8FD8" stroke-width="1.2"/><line x1="10" y1="17" x2="40" y2="17" stroke="#5A8FD8" stroke-width=".9"/><line x1="10" y1="33" x2="40" y2="33" stroke="#5A8FD8" stroke-width=".9"/></svg>
+          </div>
+          <div class="vb"><div class="vn">El Mundo / Globo</div><div class="vi">Identidad de misión mundial, "Centro Mundial"</div></div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="tog(this,'simbolos','Llama de fuego')">
+          <div class="vth" style="background:#FFF3E0;">
+            <svg viewBox="0 0 50 50" fill="none"><path d="M25 7 Q17 17 19 27 Q13 21 15 11 Q7 21 11 33 Q13 45 25 45 Q37 45 39 33 Q43 21 35 11 Q37 21 31 27 Q33 17 25 7Z" fill="#E07820"/><path d="M25 23 Q21 29 23 35 Q25 41 29 35 Q31 29 27 23 Q26 27 25 23Z" fill="#FFD060"/></svg>
+          </div>
+          <div class="vb"><div class="vn">Llama de Fuego</div><div class="vi">Oración, Espíritu Santo, pasión</div></div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="tog(this,'simbolos','Llama sobre el mundo — fusión de los dos símbolos actuales')">
+          <div class="vth" style="background:#FFF8F0;">
+            <svg viewBox="0 0 50 50" fill="none"><circle cx="25" cy="31" r="14" fill="#2A6AB8"/><ellipse cx="25" cy="31" rx="6" ry="14" stroke="#5A8FD8" stroke-width="1" fill="none"/><line x1="11" y1="31" x2="39" y2="31" stroke="#5A8FD8" stroke-width="1"/><path d="M25 8 Q21 14 22 20 Q19 17 20 12 Q16 18 18 24 Q19 29 25 29 Q31 29 32 24 Q34 18 30 12 Q31 17 28 20 Q29 14 25 8Z" fill="#E07820"/></svg>
+          </div>
+          <div class="vb"><div class="vn">Llama + Mundo</div><div class="vi">Como el actual — los dos juntos</div></div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="tog(this,'simbolos','Cruz')">
+          <div class="vth" style="background:#F5F0E8;">
+            <svg viewBox="0 0 50 50" fill="none"><rect x="21" y="6" width="8" height="38" rx="2" fill="#B8862A"/><rect x="6" y="18" width="38" height="8" rx="2" fill="#B8862A"/></svg>
+          </div>
+          <div class="vb"><div class="vn">Cruz</div><div class="vi">El centro de nuestra fe</div></div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="tog(this,'simbolos','Cruz sobre el mundo')">
+          <div class="vth" style="background:#F0F5FF;">
+            <svg viewBox="0 0 50 50" fill="none"><circle cx="25" cy="30" r="14" fill="#1A4A9A" opacity=".85"/><ellipse cx="25" cy="30" rx="6" ry="14" stroke="#4A7ACA" stroke-width="1" fill="none"/><line x1="11" y1="30" x2="39" y2="30" stroke="#4A7ACA" stroke-width="1"/><rect x="22" y="8" width="6" height="28" rx="1.5" fill="#B8862A"/><rect x="14" y="16" width="22" height="6" rx="1.5" fill="#B8862A"/></svg>
+          </div>
+          <div class="vb"><div class="vn">Cruz + Mundo</div><div class="vi">Fe que alcanza todas las naciones</div></div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="tog(this,'simbolos','Paloma')">
+          <div class="vth" style="background:#EEF5FF;">
+            <svg viewBox="0 0 50 50" fill="none"><path d="M9 33 Q19 9 39 17 Q31 19 29 29 Q25 23 17 27 Q27 21 35 23 Q37 13 27 11 Q13 11 9 33Z" fill="#5B8DD6"/><path d="M29 29 Q33 41 27 43 Q21 43 19 35Z" fill="#8AB0E8"/></svg>
+          </div>
+          <div class="vb"><div class="vn">Paloma</div><div class="vi">Paz, Espíritu Santo</div></div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="tog(this,'simbolos','Manos en oración')">
+          <div class="vth" style="background:#F5F0FF;">
+            <svg viewBox="0 0 50 50" fill="none"><path d="M19 39 L15 21 Q14 15 19 15 Q22 15 23 19 L24 29 L24 17 Q24 11 29 11 Q32 11 32 17 L32 27 Q32 15 36 15 Q40 15 39 21 L35 39Z" fill="#8060C0"/><path d="M19 39 L35 39 Q33 45 27 45 Q21 45 19 39Z" fill="#6040A0"/></svg>
+          </div>
+          <div class="vb"><div class="vn">Manos en Oración</div><div class="vi">La oración como identidad central</div></div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="tog(this,'simbolos','Sólo texto / Iniciales CMO')">
+          <div class="vth" style="background:#F8F8F8;">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#444;letter-spacing:2px;">CMO</span>
+          </div>
+          <div class="vb"><div class="vn">Solo texto / CMO</div><div class="vi">Sin símbolo, las letras hablan solas</div></div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="tog(this,'simbolos','__otro__')" id="vo_otro">
+          <div class="vth" style="background:#F0F0F0;">✏️</div>
+          <div class="vb"><div class="vn">Otro</div><div class="vi">Tengo una idea diferente</div></div>
+          <div class="vck">✓</div>
+        </div>
+
+      </div>
+      <input type="hidden" id="simbolos" data-vals="">
+    </div>
+
+    <div class="q" id="otro_wrap" style="display:none;">
+      <label class="ql">¿Cuál símbolo o idea tiene en mente?</label>
+      <input type="text" id="simbolo_otro_txt" placeholder="Descríbalo con sus palabras — no importa si no sabe el nombre técnico...">
+    </div>
+
+    <div class="q">
+      <label class="ql">¿Hay algún símbolo que definitivamente NO quieren usar?</label>
+      <input type="text" id="simbolos_no" placeholder="Ej: No queremos volver a usar la forma oval / No más degradados con brillo...">
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-back" onclick="ir(2)">← Regresar</button>
+    <button class="btn btn-main" onclick="ir(4)">Siguiente →</button>
+  </div>
+</div>
+
+<!-- ════════ SECCIÓN 4: TIPOGRAFÍA ════════ -->
+<div class="sec" data-s="4">
+  <div class="card">
+    <div class="sec-tag">Paso 4 de 5</div>
+    <div class="sec-title">El estilo de las letras</div>
+    <div class="sec-desc">Las letras tienen mucha personalidad. Aquí hay ejemplos con marcas conocidas para que sea fácil identificar qué le gusta — sin necesitar ningún término técnico.</div>
+
+    <div class="info">
+      <strong>💡 Cómo leer estos ejemplos:</strong>
+      Debajo de cada opción están marcas reales que usan ese mismo estilo de letra. Si le gusta cómo se ven las letras de alguna de esas marcas, ¡esa es su respuesta!
+    </div>
+
+    <div class="q">
+      <label class="ql">¿Cuál estilo de letras prefiere? <span class="req">*</span></label>
+      <div class="vg c2">
+
+        <div class="vo" onclick="sel(this,'tipografia','Clásica con remates — Harvard, Tiffany, Vogue')">
+          <div class="typ-prev" style="background:#F5F0E8;">
+            <span style="font-family:'Times New Roman',serif;font-size:24px;font-weight:700;color:#1C1917;letter-spacing:.5px;">CMO</span>
+          </div>
+          <div class="vb">
+            <div class="vn">Clásica con "patitas"</div>
+            <div class="vi">Como las letras de: <strong>Harvard · Tiffany & Co. · Vogue</strong><br>Formal, solemne, con historia y peso</div>
+          </div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="sel(this,'tipografia','Moderna y fina — Zara, Calvin Klein, Muji')">
+          <div class="typ-prev" style="background:#F2F2F2;">
+            <span style="font-family:Arial,sans-serif;font-size:17px;letter-spacing:7px;color:#222;font-weight:300;text-transform:uppercase;">CMO</span>
+          </div>
+          <div class="vb">
+            <div class="vn">Moderna y delgada</div>
+            <div class="vi">Como las letras de: <strong>Zara · Calvin Klein · Muji</strong><br>Limpia, minimalista, muy elegante</div>
+          </div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="sel(this,'tipografia','Gruesa y poderosa — Nike, FedEx, NFL')">
+          <div class="typ-prev" style="background:#FFF0F0;">
+            <span style="font-family:Impact,sans-serif;font-size:28px;color:#8B1A1A;letter-spacing:2px;text-transform:uppercase;">CMO</span>
+          </div>
+          <div class="vb">
+            <div class="vn">Gruesa y poderosa</div>
+            <div class="vi">Como las letras de: <strong>Nike · FedEx · NFL</strong><br>Fuerte, segura, muy visible desde lejos</div>
+          </div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="sel(this,'tipografia','Cursiva elegante — Cadillac, Coca-Cola, Ferrari')">
+          <div class="typ-prev" style="background:#FFF5EE;">
+            <span style="font-family:'Times New Roman',serif;font-size:26px;font-style:italic;color:#7B4A28;font-weight:700;">CMO</span>
+          </div>
+          <div class="vb">
+            <div class="vn">Cursiva / Caligráfica</div>
+            <div class="vi">Como las letras de: <strong>Cadillac · Coca-Cola · Ferrari</strong><br>Elegante, con movimiento y gracia</div>
+          </div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="sel(this,'tipografia','Geométrica moderna — NASA, Airbnb, Google')">
+          <div class="typ-prev" style="background:#EEF4FF;">
+            <span style="font-family:Arial,sans-serif;font-size:26px;font-weight:700;color:#1A3A8A;letter-spacing:2px;text-transform:uppercase;">CMO</span>
+          </div>
+          <div class="vb">
+            <div class="vn">Geométrica moderna</div>
+            <div class="vi">Como las letras de: <strong>NASA · Airbnb · Google</strong><br>Tecnológica, precisa, muy clara</div>
+          </div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="vo" onclick="sel(this,'tipografia','Dos estilos combinados — Rolex, Ralph Lauren, Versace')">
+          <div class="typ-prev" style="background:#F5F5FF;flex-direction:column;gap:1px;">
+            <span style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:4px;color:#999;text-transform:uppercase;">IGLESIA</span>
+            <span style="font-family:'Times New Roman',serif;font-size:19px;font-weight:700;color:#1A3A6A;letter-spacing:1px;">CENTRO MUNDIAL</span>
+            <span style="font-family:Arial,sans-serif;font-size:8.5px;letter-spacing:3px;color:#B07D2A;text-transform:uppercase;">DE ORACIÓN</span>
+          </div>
+          <div class="vb">
+            <div class="vn">Dos estilos combinados</div>
+            <div class="vi">Como las letras de: <strong>Rolex · Ralph Lauren · Versace</strong><br>Un tipo para el nombre, otro para el lema</div>
+          </div>
+          <div class="vck">✓</div>
+        </div>
+
+      </div>
+      <input type="hidden" id="tipografia">
+    </div>
+
+    <div class="q">
+      <label class="ql">¿Hay alguna marca cuyas letras le gusten mucho?</label>
+      <div class="qh">No tiene que ser de una iglesia — puede ser cualquier marca, tienda, equipo deportivo, lo que sea.</div>
+      <input type="text" id="ref_tipografia" placeholder="Ej: Me gustan las letras del logo de Apple / Las del Real Madrid se ven muy elegantes...">
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-back" onclick="ir(3)">← Regresar</button>
+    <button class="btn btn-main" onclick="ir(5)">Siguiente →</button>
+  </div>
+</div>
+
+<!-- ════════ SECCIÓN 5: LOGO ANTERIOR + VERSIONES ════════ -->
+<div class="sec" data-s="5">
+  <div class="card">
+    <div class="sec-tag">Paso 5 de 5 — ¡Último!</div>
+    <div class="sec-title">El logo anterior y las versiones que necesitamos</div>
+    <div class="sec-desc">Ya conocemos el logo actual. Ahora cuéntenos qué quiere conservar y qué cambiar — y algo muy importante: ¿qué versiones del nuevo logo necesitamos?</div>
+
+    <div class="q">
+      <label class="ql">Del logo actual, ¿qué le gustaba y quisiera conservar? <span class="req">*</span></label>
+      <div class="qh">El logo actual tiene: forma oval, azul con degradado, borde dorado, el globo en la Ó, la llama de fuego, el lema "La Familia de Dios" y la referencia a las Asambleas de Dios.</div>
+      <textarea id="conservar" placeholder="Ej: Me gustan los colores azul y dorado, quisiera conservarlos. La llama siempre nos ha representado bien. Me gusta que el mundo está incluido en el nombre..."></textarea>
+    </div>
+
+    <div class="q">
+      <label class="ql">¿Qué NO le gustaba y quiere cambiar? <span class="req">*</span></label>
+      <div class="qh">Sea directo, no hay respuesta incorrecta.</div>
+      <textarea id="cambiar" placeholder="Ej: Se ve muy anticuado. La forma oval ya no me convence. El degradado azul con brillo se ve de los años 90. Las letras son difíciles de leer cuando el logo es pequeño..."></textarea>
+    </div>
+
+    <div class="q">
+      <label class="ql">¿Qué versiones del nuevo logo necesitamos? <span class="req">*</span></label>
+      <div class="qh">Un logo puede tener distintas versiones para distintos usos. Seleccione todas las que le gustaría tener.</div>
+      <div class="ver-grid">
+
+        <div class="ver-card" onclick="tog(this,'versiones','Logo completo: nombre completo + símbolo + lema')">
+          <div class="ver-preview" style="background:#F0F4FF;flex-direction:column;gap:3px;">
+            <span style="font-size:18px;">🌐</span>
+            <span style="font-family:'Times New Roman',serif;font-size:11px;font-weight:700;color:#1A3A6A;letter-spacing:.5px;text-align:center;line-height:1.2;">CENTRO MUNDIAL<br>DE ORACIÓN</span>
+            <span style="font-size:8px;color:#888;letter-spacing:1px;">La Familia de Dios</span>
+          </div>
+          <div class="ver-name">Logo completo</div>
+          <div class="ver-desc">Con el nombre completo, el símbolo y el lema. Para lonas, papelería y usos formales.</div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="ver-card" onclick="tog(this,'versiones','Versión reducida: símbolo + nombre sin lema')">
+          <div class="ver-preview" style="background:#F5F0FF;flex-direction:column;gap:3px;">
+            <span style="font-size:18px;">🌐</span>
+            <span style="font-family:'Times New Roman',serif;font-size:11px;font-weight:700;color:#1A3A6A;letter-spacing:.5px;text-align:center;line-height:1.2;">CENTRO MUNDIAL<br>DE ORACIÓN</span>
+          </div>
+          <div class="ver-name">Versión reducida</div>
+          <div class="ver-desc">Solo el nombre y el símbolo, sin lema. Para redes sociales, camisetas y pantallas.</div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="ver-card" onclick="tog(this,'versiones','Ícono solo: solo el símbolo, sin texto')">
+          <div class="ver-preview" style="background:#FFF0F0;">
+            <span style="font-size:36px;">🌐</span>
+          </div>
+          <div class="ver-name">Ícono solo</div>
+          <div class="ver-desc">Solo el símbolo, sin ningún texto. Para foto de perfil, app, o favicon de página web.</div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="ver-card" onclick="tog(this,'versiones','Iniciales CMO: solo las letras CMO como marca')">
+          <div class="ver-preview" style="background:#F0FFF5;">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:#1A4A2A;letter-spacing:3px;">CMO</span>
+          </div>
+          <div class="ver-name">Iniciales CMO</div>
+          <div class="ver-desc">Solo las letras CMO como símbolo compacto. Para sellos, uniformes o usos pequeños.</div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="ver-card" onclick="tog(this,'versiones','Versión horizontal: símbolo a la izquierda, texto a la derecha')">
+          <div class="ver-preview" style="background:#FFF8F0;flex-direction:row;gap:6px;padding:0 10px;">
+            <span style="font-size:22px;">🌐</span>
+            <span style="font-family:'Times New Roman',serif;font-size:10px;font-weight:700;color:#4A2A0A;letter-spacing:.5px;text-align:left;line-height:1.3;">CENTRO<br>MUNDIAL<br><span style="color:#888;font-size:8px;letter-spacing:1px;">DE ORACIÓN</span></span>
+          </div>
+          <div class="ver-name">Versión horizontal</div>
+          <div class="ver-desc">Símbolo al lado del texto. Útil para encabezados de documentos, banners y páginas web.</div>
+          <div class="vck">✓</div>
+        </div>
+
+        <div class="ver-card" onclick="tog(this,'versiones','No estoy seguro — que el diseñador proponga')">
+          <div class="ver-preview" style="background:#F8F8F8;">
+            <span style="font-size:32px;">🤔</span>
+          </div>
+          <div class="ver-name">No estoy seguro</div>
+          <div class="ver-desc">Prefiero que el diseñador proponga qué versiones serían más útiles.</div>
+          <div class="vck">✓</div>
+        </div>
+
+      </div>
+      <input type="hidden" id="versiones" data-vals="">
+    </div>
+
+    <div class="q">
+      <label class="ql">¿Queremos incluir el lema "La Familia de Dios" en el nuevo logo?</label>
+      <div class="rl">
+        <div class="ri" onclick="rad(this,'lema','Sí, el lema es parte importante de nuestra identidad')">
+          <div class="rb"></div>
+          <div class="rt"><strong>Sí, conservarlo</strong><span>El lema "La Familia de Dios" es parte de nuestra identidad y queremos que siga.</span></div>
+        </div>
+        <div class="ri" onclick="rad(this,'lema','Tal vez, pero no en todas las versiones')">
+          <div class="rb"></div>
+          <div class="rt"><strong>En algunas versiones sí, en otras no</strong><span>Solo en el logo completo, no en versiones pequeñas.</span></div>
+        </div>
+        <div class="ri" onclick="rad(this,'lema','No necesariamente — que el diseñador proponga')">
+          <div class="rb"></div>
+          <div class="rt"><strong>No es indispensable</strong><span>Estamos abiertos a que el diseñador proponga si incluirlo o no.</span></div>
+        </div>
+      </div>
+      <input type="hidden" id="lema">
+    </div>
+
+    <div class="q">
+      <label class="ql">¿Dónde usaremos el nuevo logo principalmente? <span class="req">*</span></label>
+      <div class="vg c3">
+        <div class="vo" onclick="tog(this,'usos','Redes sociales (Facebook, Instagram, YouTube)')">
+          <div class="vth" style="background:#E8F4FD;">📱</div>
+          <div class="vb"><div class="vn">Redes sociales</div><div class="vi">Facebook, Instagram, YouTube</div></div>
+          <div class="vck">✓</div>
+        </div>
+        <div class="vo" onclick="tog(this,'usos','Lonas y pancartas impresas')">
+          <div class="vth" style="background:#FFF3E0;">🖼️</div>
+          <div class="vb"><div class="vn">Lonas / Banners</div><div class="vi">Impresión en gran formato</div></div>
+          <div class="vck">✓</div>
+        </div>
+        <div class="vo" onclick="tog(this,'usos','Camisetas y ropa del ministerio')">
+          <div class="vth" style="background:#F3E5F5;">👕</div>
+          <div class="vb"><div class="vn">Camisetas</div></div>
+          <div class="vck">✓</div>
+        </div>
+        <div class="vo" onclick="tog(this,'usos','Pantallas y proyecciones en cultos')">
+          <div class="vth" style="background:#E3F2FD;">📺</div>
+          <div class="vb"><div class="vn">Pantalla / Proyector</div></div>
+          <div class="vck">✓</div>
+        </div>
+        <div class="vo" onclick="tog(this,'usos','Tarjetas y papelería')">
+          <div class="vth" style="background:#E8F5E9;">📄</div>
+          <div class="vb"><div class="vn">Tarjetas / Papelería</div></div>
+          <div class="vck">✓</div>
+        </div>
+        <div class="vo" onclick="tog(this,'usos','Sitio web o aplicación')">
+          <div class="vth" style="background:#FFF8E1;">💻</div>
+          <div class="vb"><div class="vn">Sitio web / App</div></div>
+          <div class="vck">✓</div>
+        </div>
+      </div>
+      <input type="hidden" id="usos" data-vals="">
+    </div>
+
+    <div class="q">
+      <label class="ql">¿Hay algún logo de otra iglesia o ministerio que admire?</label>
+      <div class="qh">No tiene que ser de la misma denominación. ¿Qué le gusta de él?</div>
+      <textarea id="referencia" placeholder="Ej: Me gusta el de Elevation Church porque es simple y moderno pero se siente poderoso. O el de Hillsong porque se ve muy profesional..."></textarea>
+    </div>
+
+    <div class="q">
+      <label class="ql">¿Algo más que quiera que sepamos?</label>
+      <textarea id="extra" placeholder="Espacio libre — cualquier idea, detalle especial o algo que sienta importante para este rediseño..."></textarea>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-back" onclick="ir(4)">← Regresar</button>
+    <button class="btn btn-send" onclick="enviar()">✉️ Enviar al Diseñador</button>
+  </div>
+</div>
+
+<!-- GRACIAS -->
+<div class="ty" id="ty">
+  <div class="ty-ico">🙏</div>
+  <div class="ty-ttl">¡Gracias, pastor!</div>
+  <p class="ty-sub">Sus respuestas nos dan todo lo que necesitamos para crear algo que realmente represente a nuestra iglesia.</p>
+  <div class="sum" id="sumEl"></div>
+  <br>
+  <button class="copy-btn" onclick="copiar()">📋 Copiar resumen para el diseñador</button>
+</div>
+
+</div>
+
+<script>
+const TOTAL=5; let cur=1;
+const multi={};
+
+const track=document.getElementById('trackEl');
+for(let i=1;i<=TOTAL;i++){
+  const p=document.createElement('div');
+  p.className='pip'+(i===1?' active':'');
+  p.id='pip'+i; p.textContent=i;
+  track.appendChild(p);
+  if(i<TOTAL){const l=document.createElement('div');l.className='pline';l.id='ln'+i;track.appendChild(l);}
+}
+
+function ir(n){
+  document.querySelector(`[data-s="${cur}"]`).classList.remove('active');
+  const op=document.getElementById('pip'+cur);
+  op.classList.remove('active');op.classList.add('done');op.textContent='✓';
+  if(cur<TOTAL)document.getElementById('ln'+cur).classList.add('done');
+  cur=n;
+  document.querySelector(`[data-s="${n}"]`).classList.add('active');
+  const np=document.getElementById('pip'+n);
+  np.classList.remove('done');np.classList.add('active');np.textContent=n;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function sel(el,id){
+  el.closest('.vg, .ver-grid') && el.closest('.vg, .ver-grid').querySelectorAll('.vo,.ver-card').forEach(v=>v.classList.remove('on'));
+  el.classList.add('on');
+  const label=el.querySelector('.vn,.ver-name');
+  if(label) document.getElementById(id).value=label.textContent.trim();
+}
+
+function tog(el,id,val){
+  if(val==='__otro__'){
+    const showing=el.classList.contains('on');
+    if(!multi[id])multi[id]=[];
+    if(showing){
+      el.classList.remove('on');
+      const i=multi[id].indexOf('Otro (ver descripción)');
+      if(i>-1)multi[id].splice(i,1);
+      document.getElementById('otro_wrap').style.display='none';
+    } else {
+      el.classList.add('on');
+      multi[id].push('Otro (ver descripción)');
+      document.getElementById('otro_wrap').style.display='block';
+    }
+    document.getElementById(id).value=multi[id].join(', ');
+    return;
+  }
+  if(!multi[id])multi[id]=[];
+  const i=multi[id].indexOf(val);
+  if(i>-1){multi[id].splice(i,1);el.classList.remove('on');}
+  else{multi[id].push(val);el.classList.add('on');}
+  document.getElementById(id).value=multi[id].join(', ');
+}
+
+function rad(el,id,val){
+  el.closest('.rl').querySelectorAll('.ri').forEach(r=>r.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById(id).value=val;
+}
+
+function gv(id){const e=document.getElementById(id);return e?e.value.trim():'';}
+
+function enviar(){
+  const fields=[
+    ['Carácter de la iglesia','caracter'],
+    ['Dirección estética','estilo'],
+    ['Sentimiento deseado','sentimiento'],
+    ['Paletas de color preferidas','colores'],
+    ['Idea de color propia','colores_idea'],
+    ['Colores a evitar','colores_no'],
+    ['Símbolos a explorar','simbolos'],
+    ['Idea de símbolo propia','simbolo_otro_txt'],
+    ['Símbolos a evitar','simbolos_no'],
+    ['Estilo de tipografía','tipografia'],
+    ['Referencias de letras','ref_tipografia'],
+    ['Qué conservar del logo actual','conservar'],
+    ['Qué cambiar del logo actual','cambiar'],
+    ['Versiones del logo deseadas','versiones'],
+    ['Lema "La Familia de Dios"','lema'],
+    ['Usos principales','usos'],
+    ['Referencias de otros logos','referencia'],
+    ['Notas adicionales','extra'],
+  ];
+  let html='',txt='══════════════════════════════════\nBRIEF DE REDISEÑO — CENTRO MUNDIAL DE ORACIÓN\nMonterrey, NL · 500–1,000 asistentes\n══════════════════════════════════\n\n';
+  fields.forEach(([label,id])=>{
+    const v=gv(id);
+    if(v){
+      html+=`<div class="sr"><div class="sk">${label}</div><div class="sv">${v}</div></div>`;
+      txt+=`▸ ${label.toUpperCase()}\n${v}\n\n`;
+    }
+  });
+  document.querySelector(`[data-s="${cur}"]`).classList.remove('active');
+  document.getElementById('ty').classList.add('active');
+  document.getElementById('sumEl').innerHTML=html;
+  window._txt=txt;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function copiar(){
+  if(navigator.clipboard&&window._txt){
+    navigator.clipboard.writeText(window._txt).then(()=>{
+      alert('✅ ¡Listo! Puede pegarlo en WhatsApp o correo.');
+    }).catch(()=>alert('No se pudo copiar automáticamente. Seleccione el texto manualmente.'));
+  }
+}
+</script>
+</body>
+</html>
